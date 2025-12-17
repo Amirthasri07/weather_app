@@ -1,0 +1,144 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Weather background image */
+    
+    background-image: url("img/backgroundimg.avif");    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+.weather-container {
+    width: 320px;
+    padding: 25px;
+    text-align: center;
+
+    /* Glassmorphism effect */
+    /* background: rgba(255, 255, 255, 0.25); */
+    /* background-image: url("img/backgroundimg.avif"); */
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.weather-container h2,
+.weather-container h3,
+.weather-container p {
+    color: #ffffff;
+}
+
+
+h2 {
+    margin-bottom: 15px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    width: 100%;
+    font-size: 16px;
+    background-color: transparent;
+    color: white;
+}
+
+button {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(76, 175, 80, 0.9);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: rgba(76, 175, 80, 1);
+}
+
+
+/* Loader */
+.loader {
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #4CAF50;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    margin: 20px auto;
+    animation: spin 1s linear infinite;
+    display: none;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.result {
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.result.show {
+    opacity: 1;
+}
+
+.icon-container {
+    display: flex;
+    justify-content: center;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.result img {
+    width: 100px;
+    height: 100px;
+    animation: rotateIcon 10s linear infinite;
+}
+
+@keyframes rotateIcon {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.result p, .result h3 {
+    margin: 5px 0;
+    font-size: 18px;
+    transition: all 0.5s ease;
+}
+
+@media (max-width: 400px) {
+    .weather-container {
+        width: 90%;
+    }
+}

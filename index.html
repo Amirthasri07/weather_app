@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="icon" href="img/cyclone_weather_world_time_icon_194253.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="appBody">
+
+<div class="weather-container">
+    <h2>Weather App</h2>
+    <div class="input-group">
+        <input type="text" id="city" placeholder="Enter city name">
+        <button id="searchBtn">Search</button>
+        <button id="locationBtn">Use My Location</button>
+    </div>
+
+    <div id="loader" class="loader"></div>
+
+    <div class="result" id="weatherResult">
+        <h3 id="cityName"></h3>
+        <div class="icon-container">
+            <img id="icon" src="" alt="Weather Icon">
+        </div>
+        <p id="temperature"></p>
+        <p id="feelsLike"></p>
+        <p id="minMax"></p>
+        <p id="condition"></p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
